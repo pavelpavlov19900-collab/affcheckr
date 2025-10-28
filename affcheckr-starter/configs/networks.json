@@ -1,0 +1,176 @@
+{
+  "amazon": {
+    "label": "Amazon Associates",
+    "detect": {
+      "host_regex": "(^|\\.)amazon\\.(com|co\\.uk|de|es|fr|it|nl|se|pl)$|(^|\\.)amzn\\.to$"
+    },
+    "validate": [
+      {
+        "type": "queryparam_present",
+        "param": "tag",
+        "pass_message": "Amazon tag parameter present.",
+        "warn_message": "Amazon domain detected but 'tag' parameter missing.",
+        "fail_if_missing": false
+      },
+      {
+        "type": "market_match_hint",
+        "tld_to_hint": {
+          "com": "-20 (US common) or your assigned suffix",
+          "co.uk": "-21 or your assigned suffix",
+          "de": "-21 or your assigned suffix",
+          "es": "-21 or your assigned suffix",
+          "fr": "-21 or your assigned suffix",
+          "it": "-21 or your assigned suffix",
+          "nl": "-21 or your assigned suffix",
+          "se": "-21 or your assigned suffix",
+          "pl": "-21 or your assigned suffix"
+        },
+        "warn_message": "Check if your tag suffix matches the marketplace (hint)."
+      },
+      {
+        "type": "shortener_note",
+        "host_regex": "(^|\\.)amzn\\.to$",
+        "warn_message": "Amazon short links usually do not carry 'tag'. Ensure redirect lands with your tag."
+      }
+    ]
+  },
+  "awin": {
+    "label": "Awin",
+    "detect": {
+      "host_regex": "(^|\\.)awin1\\.com$|(^|\\.)awinlink\\.com$|(^|\\.)clk\\.awin\\.com$"
+    },
+    "validate": [
+      {
+        "type": "queryparam_optional",
+        "param_candidates": [
+          "clickref",
+          "awc",
+          "ued",
+          "subid",
+          "sref"
+        ],
+        "pass_message": "Awin tracking with subID present.",
+        "warn_message": "Awin link detected; consider adding a subID (e.g., 'clickref')."
+      }
+    ]
+  },
+  "cj": {
+    "label": "CJ Affiliate",
+    "detect": {
+      "host_regex": "(anrdoezrs\\.net|dpbolvw\\.net|kqzyfj\\.com|tkqlhce\\.com)$"
+    },
+    "validate": [
+      {
+        "type": "queryparam_optional",
+        "param_candidates": [
+          "sid",
+          "source",
+          "subid"
+        ],
+        "pass_message": "CJ link with subID present.",
+        "warn_message": "CJ link detected; consider adding 'sid' for attribution."
+      }
+    ]
+  },
+  "impact": {
+    "label": "Impact",
+    "detect": {
+      "host_regex": "(^|\\.)impact\\.com$|(^|\\.)impactradius\\.com$|(^|\\.)ir-.*\\.com$|(^|\\.)irclick\\..*$"
+    },
+    "validate": [
+      {
+        "type": "queryparam_optional",
+        "param_candidates": [
+          "irgwc",
+          "clickid",
+          "sharedid",
+          "subId",
+          "irpid"
+        ],
+        "pass_message": "Impact link with click/sub ID present.",
+        "warn_message": "Impact link detected; consider adding 'clickid' or 'sharedid'."
+      }
+    ]
+  },
+  "shareasale": {
+    "label": "ShareASale",
+    "detect": {
+      "host_regex": "(^|\\.)shareasale\\.com$"
+    },
+    "validate": [
+      {
+        "type": "path_regex",
+        "pattern": "/r\\.cfm",
+        "pass_message": "ShareASale tracking endpoint.",
+        "warn_message": "ShareASale domain found; ensure /r.cfm with merchant and affiliate IDs."
+      },
+      {
+        "type": "queryparam_optional",
+        "param_candidates": [
+          "afftrack",
+          "u",
+          "m"
+        ],
+        "pass_message": "ShareASale link with afftrack/subID.",
+        "warn_message": "Consider adding 'afftrack' for subID tracking."
+      }
+    ]
+  },
+  "partnerize": {
+    "label": "Partnerize",
+    "detect": {
+      "host_regex": "(^|\\.)prf\\.hn$|(^|\\.)partnerize\\.com$"
+    },
+    "validate": [
+      {
+        "type": "queryparam_optional",
+        "param_candidates": [
+          "ref",
+          "chan",
+          "subid",
+          "campaign_id"
+        ],
+        "pass_message": "Partnerize link with sub/ref ID present.",
+        "warn_message": "Partnerize link detected; consider adding 'ref' or 'subid'."
+      }
+    ]
+  },
+  "clickbank": {
+    "label": "ClickBank",
+    "detect": {
+      "host_regex": "(^|\\.)hop\\.clickbank\\.net$"
+    },
+    "validate": [
+      {
+        "type": "queryparam_present_any",
+        "params": [
+          "affiliate",
+          "hop",
+          "vendor"
+        ],
+        "pass_message": "ClickBank hop link with affiliate/vendor present.",
+        "warn_message": "ClickBank hop link found; verify 'affiliate' and 'vendor'.",
+        "fail_if_missing": false
+      },
+      {
+        "type": "queryparam_optional",
+        "param_candidates": [
+          "tid",
+          "subid"
+        ],
+        "pass_message": "ClickBank link with TID/subID present.",
+        "warn_message": "Add 'tid' for granular attribution."
+      }
+    ]
+  },
+  "_http": {
+    "label": "HTTP health",
+    "validate": [
+      {
+        "type": "redirect_depth",
+        "max": 5,
+        "warn_message": "Too many redirects (possible loss of attribution)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "en": {
+    "short": "Some links may earn me a commission at no extra cost to you.",
+    "blog_long": "This post contains affiliate links. If you purchase through them, I may earn a commission at no additional cost to you. This helps support the site. Thank you!",
+    "youtube_long": "This video includes affiliate links. If you buy through these links, I may receive a commission at no extra cost to you.",
+    "insta_short": "Affiliate links \u2014 I may earn a commission. No extra cost.",
+    "podcast": "This episode may contain affiliate links. If you use them, we may earn a commission at no extra cost to you."
+  },
+  "es": {
+    "short": "Algunos enlaces pueden generar una comisi\u00f3n sin costo adicional para ti.",
+    "blog_long": "Esta publicaci\u00f3n contiene enlaces de afiliados. Si compras a trav\u00e9s de ellos, puedo recibir una comisi\u00f3n sin costo adicional para ti. \u00a1Gracias por apoyar el sitio!",
+    "youtube_long": "Este video incluye enlaces de afiliados. Si compras mediante estos enlaces, puedo recibir una comisi\u00f3n sin costo adicional para ti.",
+    "insta_short": "Enlaces de afiliados: puedo ganar una comisi\u00f3n (sin costo extra).",
+    "podcast": "Este episodio puede incluir enlaces de afiliados. Si los usas, podemos ganar una comisi\u00f3n sin costo adicional para ti."
+  },
+  "de": {
+    "short": "Einige Links k\u00f6nnen eine Provision f\u00fcr mich generieren \u2013 ohne Mehrkosten f\u00fcr dich.",
+    "blog_long": "Dieser Beitrag enth\u00e4lt Affiliate-Links. Wenn du dar\u00fcber kaufst, erhalte ich ggf. eine Provision \u2013 ohne zus\u00e4tzliche Kosten f\u00fcr dich. Vielen Dank f\u00fcr deine Unterst\u00fctzung!",
+    "youtube_long": "Dieses Video enth\u00e4lt Affiliate-Links. Wenn du \u00fcber diese Links kaufst, kann ich eine Provision erhalten \u2013 ohne Mehrkosten f\u00fcr dich.",
+    "insta_short": "Affiliate-Links \u2013 ich kann eine Provision erhalten (ohne Mehrkosten).",
+    "podcast": "Diese Folge kann Affiliate-Links enthalten. Wenn du sie nutzt, erhalten wir ggf. eine Provision \u2013 ohne zus\u00e4tzliche Kosten f\u00fcr dich."
+  }
+}
